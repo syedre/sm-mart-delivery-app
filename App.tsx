@@ -523,8 +523,8 @@ function AppContent() {
               <Text style={styles.secondaryButtonText}>Navigate to customer in Google Maps</Text>
             </TouchableOpacity>
           ) : null}
-          <TouchableOpacity style={styles.primaryButton} disabled={busy} onPress={() => startDelivery(selectedOrder)}>
-            {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Start delivery</Text>}
+          <TouchableOpacity style={styles.startDeliveryButton} disabled={busy} onPress={() => startDelivery(selectedOrder)}>
+            {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.startDeliveryButtonText} numberOfLines={1}>Start delivery</Text>}
           </TouchableOpacity>
         </ScrollView>
       </SafeAreaView>
@@ -587,6 +587,8 @@ const styles = StyleSheet.create({
   input: { backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, borderRadius: 13, height: 54, paddingHorizontal: 15, color: COLORS.ink, fontSize: 16 },
   primaryButton: { height: 54, borderRadius: 14, backgroundColor: COLORS.primary, alignItems: "center", justifyContent: "center", marginTop: 18 },
   primaryButtonText: { color: "#fff", fontSize: 15, fontWeight: "700" },
+  startDeliveryButton: { width: "100%", minHeight: 54, borderRadius: 14, backgroundColor: COLORS.primary, alignSelf: "stretch", alignItems: "center", justifyContent: "center", paddingHorizontal: 16, marginTop: 18 },
+  startDeliveryButtonText: { color: "#fff", fontSize: 15, fontWeight: "700", textAlign: "center", flexShrink: 0, includeFontPadding: false },
   secondaryButton: { minHeight: 50, borderRadius: 14, backgroundColor: COLORS.tint, borderWidth: 1, borderColor: COLORS.primary, alignItems: "center", justifyContent: "center", paddingHorizontal: 14, marginTop: 12 },
   secondaryButtonText: { color: COLORS.primary, fontSize: 14, fontWeight: "700", textAlign: "center" },
   demoNote: { color: COLORS.muted, fontSize: 12, textAlign: "center", marginTop: 14 },
