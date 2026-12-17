@@ -238,6 +238,30 @@ function AppContent() {
     }
   };
 
+  const confirmCallCustomer = (phone: string) => {
+    const dialableNumber = phone.trim().replace(/[^0-9+*#,;]/g, "");
+    if (!dialableNumber) {
+      Alert.alert("Invalid phone number", "The customer phone number is not valid.");
+      return;
+    }
+
+    Alert.alert(
+      "Call customer?",
+      `Do you want to call ${phone.trim()}?`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Call",
+          onPress: () => {
+            Linking.openURL(`tel:${dialableNumber}`).catch(() => {
+              Alert.alert("Unable to open phone", "Please check the phone app and try again.");
+            });
+          },
+        },
+      ]
+    );
+  };
+
   const startDelivery = async (order: DeliveryOrder) => {
     setBusy(true);
     try {
@@ -468,7 +492,13 @@ function AppContent() {
             {selectedOrder.customerPhone ? (
               <>
                 <Text style={[styles.label, { marginTop: 16 }]}>CUSTOMER MOBILE</Text>
-                <Text style={styles.phoneNumber}>{selectedOrder.customerPhone}</Text>
+                <TouchableOpacity
+                  onPress={() => confirmCallCustomer(selectedOrder.customerPhone!)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Call customer at ${selectedOrder.customerPhone}`}
+                >
+                  <Text style={styles.phoneNumber}>{selectedOrder.customerPhone}</Text>
+                </TouchableOpacity>
               </>
             ) : (
               <Text style={styles.body}>Customer mobile number unavailable.</Text>
