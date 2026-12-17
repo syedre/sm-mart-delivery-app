@@ -520,7 +520,7 @@ function AppContent() {
           </View>
           {selectedOrder.latitude !== null && selectedOrder.longitude !== null ? (
             <TouchableOpacity style={styles.secondaryButton} onPress={() => openOrderInGoogleMaps(selectedOrder)}>
-              <Text style={styles.secondaryButtonText}>Navigate to customer in Google Maps</Text>
+              <Text style={styles.secondaryButtonText}>📍  Open in Google Maps</Text>
             </TouchableOpacity>
           ) : null}
           <TouchableOpacity style={styles.startDeliveryButton} disabled={busy} onPress={() => startDelivery(selectedOrder)}>
@@ -556,7 +556,7 @@ function AppContent() {
           <Text style={styles.gpsText}>{locationText}</Text>
           {activeOrder.latitude !== null && activeOrder.longitude !== null ? (
             <TouchableOpacity style={styles.secondaryButton} onPress={() => openOrderInGoogleMaps(activeOrder)}>
-              <Text style={styles.secondaryButtonText}>Open directions in Google Maps</Text>
+              <Text style={styles.secondaryButtonText}>📍  Open in Google Maps</Text>
             </TouchableOpacity>
           ) : null}
           <TouchableOpacity style={styles.primaryButton} onPress={completeDelivery}>
