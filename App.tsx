@@ -9,6 +9,7 @@ import {
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -218,6 +219,22 @@ function AppContent() {
       setCompletedIds([]);
     } catch {
       Alert.alert("Sign out failed", "Please try again.");
+    }
+  };
+
+  const openOrderInGoogleMaps = async (order: DeliveryOrder) => {
+    const { latitude, longitude } = order;
+    if (latitude === null || longitude === null || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      Alert.alert("Location unavailable", "This order does not have valid customer coordinates.");
+      return;
+    }
+
+    const destination = `${latitude},${longitude}`;
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+    try {
+      await Linking.openURL(mapsUrl);
+    } catch {
+      Alert.alert("Unable to open Google Maps", "Please check that Google Maps or a web browser is available on this device.");
     }
   };
 
@@ -471,6 +488,11 @@ function AppContent() {
               <Text style={styles.body}>Map coordinates unavailable. You can still proceed using the delivery address.</Text>
             )}
           </View>
+          {selectedOrder.latitude !== null && selectedOrder.longitude !== null ? (
+            <TouchableOpacity style={styles.secondaryButton} onPress={() => openOrderInGoogleMaps(selectedOrder)}>
+              <Text style={styles.secondaryButtonText}>Navigate to customer in Google Maps</Text>
+            </TouchableOpacity>
+          ) : null}
           <TouchableOpacity style={styles.primaryButton} disabled={busy} onPress={() => startDelivery(selectedOrder)}>
             {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Start delivery</Text>}
           </TouchableOpacity>
@@ -502,6 +524,11 @@ function AppContent() {
           </View>
           <Text style={styles.address}>{activeOrder.address}</Text>
           <Text style={styles.gpsText}>{locationText}</Text>
+          {activeOrder.latitude !== null && activeOrder.longitude !== null ? (
+            <TouchableOpacity style={styles.secondaryButton} onPress={() => openOrderInGoogleMaps(activeOrder)}>
+              <Text style={styles.secondaryButtonText}>Open directions in Google Maps</Text>
+            </TouchableOpacity>
+          ) : null}
           <TouchableOpacity style={styles.primaryButton} onPress={completeDelivery}>
             <Text style={styles.primaryButtonText}>Mark as delivered</Text>
           </TouchableOpacity>
@@ -530,6 +557,8 @@ const styles = StyleSheet.create({
   input: { backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, borderRadius: 13, height: 54, paddingHorizontal: 15, color: COLORS.ink, fontSize: 16 },
   primaryButton: { height: 54, borderRadius: 14, backgroundColor: COLORS.primary, alignItems: "center", justifyContent: "center", marginTop: 18 },
   primaryButtonText: { color: "#fff", fontSize: 15, fontWeight: "700" },
+  secondaryButton: { minHeight: 50, borderRadius: 14, backgroundColor: COLORS.tint, borderWidth: 1, borderColor: COLORS.primary, alignItems: "center", justifyContent: "center", paddingHorizontal: 14, marginTop: 12 },
+  secondaryButtonText: { color: COLORS.primary, fontSize: 14, fontWeight: "700", textAlign: "center" },
   demoNote: { color: COLORS.muted, fontSize: 12, textAlign: "center", marginTop: 14 },
   authError: { color: "#b42318", fontSize: 11, lineHeight: 16, textAlign: "center", marginTop: 10 },
   content: { padding: 20, paddingBottom: 40 },
